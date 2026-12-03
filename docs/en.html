@@ -90,6 +90,19 @@ body.steps-open .stepspanel{display:block}
 #moreMenu button:hover,#moreMenu a:hover{background:#eef3f9}
 #moreMenu select{font-size:12px}
 #moreMenu .msep{margin:4px 6px}
+
+/* hover menus: never affect topbar height */
+.menu,.jumpmenu{position:absolute!important;right:0;top:calc(100% + 4px);z-index:60}
+.menu[hidden],.jumpmenu[hidden]{display:none!important}
+.menuwrap,.jumpwrap{position:relative}
+.topbar{position:sticky;top:0;z-index:50;overflow:visible}
+
+.menuwrap:hover .menu,.menuwrap:focus-within .menu{display:flex!important}
+.jumpwrap:hover .jumpmenu,.jumpwrap:focus-within .jumpmenu{display:flex!important}
+
+#moreMenu{z-index:80!important}
+.jumpmenu{min-width:190px;max-width:220px}
+.jumpmenu a{white-space:normal;line-height:1.3}
 </style></head><body><main>
 <div class="topbar">
   <div class="tb-left"><span class="eyebrow">SMAR</span><b class="tb-title">Reporting Checklist <span id="versionTitle">V9</span></b></div>
@@ -231,7 +244,7 @@ $("#mainView").addEventListener("click",()=>{state.view="main";save();render()})
 /* menu toggle + load version */
 (function(){
   const btn=document.querySelector("#moreBtn"), menu=document.querySelector("#moreMenu"), lv=document.querySelector("#loadVer");
-  if(btn&&menu){btn.addEventListener("click",e=>{e.stopPropagation();menu.hidden=!menu.hidden});document.addEventListener("click",()=>{if(menu)menu.hidden=true});menu.addEventListener("click",e=>e.stopPropagation());}
+  if(btn&&menu){btn.addEventListener("click",e=>e.stopPropagation());}
   if(lv) lv.addEventListener("click",()=>{
     const names=(typeof window.__listVersions==="function")?window.__listVersions():[];
     if(!names.length){alert("No saved versions yet.");return;}
@@ -246,9 +259,7 @@ $("#mainView").addEventListener("click",()=>{state.view="main";save();render()})
   const btn=document.querySelector("#stepsBtn"), menu=document.querySelector("#jumps");
   if(!btn||!menu) return;
   function ap(open){menu.hidden=!open;btn.setAttribute("aria-expanded",open?"true":"false");btn.textContent=open?"Steps ✕":"Steps ▾";}
-  btn.addEventListener("click",e=>{e.stopPropagation();ap(menu.hidden)});
-  document.addEventListener("click",()=>{if(!menu.hidden)ap(false)});
-  menu.addEventListener("click",e=>e.stopPropagation());
+  btn.addEventListener("click",e=>e.stopPropagation());
 })();
 
 </script></body></html>
