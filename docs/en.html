@@ -57,10 +57,23 @@ td{padding:2px 7px !important;font-size:11px;line-height:1.28}
 td.report{font-size:11px}
 col.itemcol{width:22%}col.reportcol{width:48%}col.responsecol{width:30%}
 .item td:first-child .original.title{font-size:11px}
+
+/* steps panel in topbar */
+.stepspanel{position:sticky;top:0;z-index:28;background:#fff;border-bottom:1px solid var(--line);padding:6px 14px 8px}
+.stepspanel[hidden]{display:none}
+.stepspanel .jumps{display:flex;flex-direction:row;gap:4px;flex-wrap:wrap}
+.stepspanel .jumps a{display:inline-block;padding:4px 10px;border-radius:6px;background:#f2f6fa;color:#2a4a6d;text-decoration:none;font-size:11.5px}
+.stepspanel .jumps a:hover{background:#e2ebf5}
+body.steps-open .stepspanel{display:block}
+.side{display:none!important}
+.showside{display:none!important}
+.layout{display:block}
+.content{padding:8px 14px 60px;max-width:none}
 </style></head><body><main>
 <div class="topbar">
   <div class="tb-left"><span class="eyebrow">SMAR</span><h1>Reporting Checklist <span id="versionTitle">V9</span></h1></div>
   <div class="tb-right">
+    <button id="stepsBtn" aria-expanded="false">Steps ☰</button>
     <button id="mainView" aria-pressed="true">Main</button>
     <button id="expandedView" aria-pressed="false">Expanded</button>
     <button id="edit" aria-pressed="false">Edit</button>
@@ -80,14 +93,12 @@ col.itemcol{width:22%}col.reportcol{width:48%}col.responsecol{width:30%}
     </span>
   </div>
 </div>
+<div class="stepspanel" id="stepspanel" hidden><nav class="jumps" id="jumps" aria-label="Checklist steps"></nav></div>
 <div class="vpick"><label for="version">Version</label><select id="version"><option value="V9">V9</option><option value="V8.1">V8.1</option><option value="V8">V8</option><option value="V7">V7</option><option value="V6">V6</option><option value="V5">V5</option></select></div>
 <span id="save" class="saving" role="status" hidden></span>
 <div class="progress" hidden><strong id="progress" aria-live="polite"></strong><div class="meter"><span id="meter"></span></div><span id="viewNote"></span></div>
 <section id="working">
-<div class="layout">
-  <aside class="side" id="side"><div class="side-head"><b>Steps</b><button id="hideSide" aria-label="Hide steps">«</button></div><nav class="jumps" id="jumps" aria-label="Checklist steps"></nav></aside>
-  <button id="showSide" class="showside" hidden aria-label="Show steps">☰ Steps</button>
-  <div class="content">
+<div class="content">
 <div class="tablewrap"><table><colgroup><col class="itemcol"><col class="reportcol"><col class="detailcol"><col class="responsecol"></colgroup><thead><tr><th>Item</th><th>Checklist item (REPORT)</th><th class="details">Expanded guidance and sources</th><th>Your reporting details</th></tr></thead><tbody id="rows"></tbody></table></div><div class="empty" id="empty">No items match your search.</div>
 <p class="foot">The V9 main view contains the 82 baseline reporting items. The expanded view adds existing Consider guidance and paper examples only where matched to the item name. Unmatched guidance or examples are left blank. Your responses, wording edits, order, and selected view are stored in this browser; they are not uploaded.</p>
 </section>
@@ -111,8 +122,8 @@ function answer(id){return state.answers[id]||(state.answers[id]={status:"",text
 function editData(item){return state.edits[item.id]||{}}
 function getTitle(item){return editData(item).title??item.title}
 function getReport(item){return editData(item).report??item.report}
-function updates(){const vals=Object.values(state.answers),filled=vals.filter(a=>(a.text||"").trim().length>0).length;$("#progress").textContent=filled+" / 82 filled";$("#meter").style.width=100*filled/82+"%";$("#viewNote").textContent=state.view==="expanded"?"Expanded view":"Main view";$(".print-study").textContent=state.study?"Study / project: "+state.study:"";}
-function filter(){const q=$("#search").value.toLowerCase().trim();let n=0,visibleGroups=new Set();document.querySelectorAll("tr.item").forEach(r=>{let match=!q||r.dataset.search.includes(q);r.classList.toggle("hidden",!match);if(match){n++;visibleGroups.add(r.dataset.group)}});document.querySelectorAll("tr.heading").forEach(r=>{r.classList.toggle("hidden",!!q&&!visibleGroups.has(r.id)&&r.classList.contains("cond"));});$("#empty").style.display=n?"none":"block";}
+function updates(){const vals=Object.values(state.answers),filled=vals.filter(a=>(a.text||"").trim().length>0).length;$("#progress").textContent=filled+" / 82 filled";$("#meter").style.width=100*filled/82+"%";$("#viewNote").textContent=state.view==="expanded"?"Expanded view":"Main view";const _ps=document.querySelector(".print-study");if(_ps)_ps.textContent=state.study?"Study / project: "+state.study:"";}
+function filter(){const _se=$("#search");if(!_se)return;const q=_se.value.toLowerCase().trim();let n=0,visibleGroups=new Set();document.querySelectorAll("tr.item").forEach(r=>{let match=!q||r.dataset.search.includes(q);r.classList.toggle("hidden",!match);if(match){n++;visibleGroups.add(r.dataset.group)}});document.querySelectorAll("tr.heading").forEach(r=>{r.classList.toggle("hidden",!!q&&!visibleGroups.has(r.id)&&r.classList.contains("cond"));});$("#empty").style.display=n?"none":"block";}
 function render(){document.body.classList.toggle("expanded",state.view==="expanded");document.body.classList.toggle("editing",editing);$("#mainView").setAttribute("aria-pressed",String(state.view==="main"));$("#expandedView").setAttribute("aria-pressed",String(state.view==="expanded"));$("#edit").setAttribute("aria-pressed",String(editing));$("#edit").textContent=editing?"Finish editing":"Edit / reorder";const rows=$("#rows");rows.replaceChildren();$("#jumps").replaceChildren();let number=0;
 groups=baseline.map(g=>{const saved=state.orders[g.id];return {...g,items:saved?g.items.slice().sort((a,b)=>{const ia=saved.indexOf(a.id),ib=saved.indexOf(b.id);return (ia<0?99:ia)-(ib<0?99:ib)}):g.items.slice()}});
 for(const g of groups){const head=node("tr","heading "+g.kind);head.id=g.id;const label=node("td","",g.heading);label.colSpan=state.view==="expanded"?4:3;head.append(label);rows.append(head);if(g.kind==="step"){const link=node("a","",g.heading.split(" (")[0]);link.href="#"+g.id;$("#jumps").append(link)}
@@ -206,14 +217,14 @@ $("#mainView").addEventListener("click",()=>{state.view="main";save();render()})
 })();
 
 
-/* sidebar collapse */
+/* steps panel toggle */
 (function(){
-  const hide=document.querySelector("#hideSide"), show=document.querySelector("#showSide");
-  function apply(h){document.body.classList.toggle("side-hidden",h);if(show)show.hidden=!h;try{localStorage.setItem("smar-side-hidden",h?"1":"0")}catch(e){}}
-  if(hide)hide.addEventListener("click",()=>apply(true));
-  if(show)show.addEventListener("click",()=>apply(false));
-  let saved="0";try{saved=localStorage.getItem("smar-side-hidden")||"0"}catch(e){}
-  apply(saved==="1");
+  const btn=document.querySelector("#stepsBtn"), panel=document.querySelector("#stepspanel");
+  if(!btn||!panel) return;
+  function ap(open){panel.hidden=!open;btn.setAttribute("aria-expanded",open?"true":"false");btn.textContent=open?"Steps ✕":"Steps ☰";try{localStorage.setItem("smar-steps-open",open?"1":"0")}catch(e){}}
+  btn.addEventListener("click",()=>ap(panel.hidden));
+  let saved="0";try{saved=localStorage.getItem("smar-steps-open")||"0"}catch(e){}
+  ap(saved==="1");
 })();
 
 </script></body></html>
