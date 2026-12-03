@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SMAR 报告清单 · 91 条原子项</title>
+<style>
+:root{--ink:#14181f;--mut:#5b6675;--line:#d9dee7;--head:#eef2f7;--zebra:#fafbfd;--accent:#1f4e79;--gate:#eef4fa;--gate2:#f6f9fc;--ok:#1a7f4b}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB",Helvetica,Arial,sans-serif}
+main{padding:26px 24px 80px;max-width:1400px}
+h1{font-size:20px;margin:0 0 6px;font-weight:600}
+.sub{color:var(--mut);font-size:12.5px;margin-bottom:16px;line-height:1.7;max-width:960px}
+h2{font-size:13.5px;margin:0 0 10px;font-weight:600}
+.tree{border:1px solid var(--line);border-radius:8px;padding:14px 18px 16px;margin-bottom:20px;background:#fcfdfe}
+.tree ol{list-style:none;margin:0;padding:0;column-count:2;column-gap:26px}
+.tree>ol>li{border:1px solid #e4ebf3;border-radius:8px;padding:10px 14px 12px;background:#fff;break-inside:avoid;margin:0 0 12px}
+.b1{font-weight:600;font-size:13px;color:#1d3550}
+.cnt{font-weight:400;color:var(--mut);font-size:11.5px;margin-left:8px}
+.tree ul{list-style:none;margin:6px 0 0 14px;padding:0 0 0 14px;border-left:1px dashed #c9d6e4}
+.tree li.b2{font-size:12.5px;color:#33404f;padding:3px 0}
+.tree a{text-decoration:none;color:inherit}
+.tree a:hover{text-decoration:underline;text-underline-offset:2px}
+.tree a.cond{color:#0f4c81}
+.ids span{display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:#5b7a99;margin-left:5px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+input[type=search]{font:inherit;font-size:12.5px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;min-width:290px}
+.prog{font-size:12.5px;color:var(--mut)}
+.prog b{color:var(--ok);font-weight:600}
+.reset{font-size:12px;color:var(--mut);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:900px;font-size:13px}
+thead th{position:sticky;top:0;z-index:3;background:var(--head);text-align:left;font-weight:600;font-size:12px;padding:9px 10px;border-bottom:1px solid var(--line);color:#33404f;white-space:nowrap}
+tbody td{padding:9px 10px;border-bottom:1px solid #eef1f5;vertical-align:top}
+tbody tr.item{cursor:pointer}
+tbody tr.item:hover{background:#f2f7fc}
+tbody tr.item.done{background:#f3faf6}
+tbody tr.item.done td:nth-child(n+3){color:#7b8794}
+tbody tr.gate td{background:var(--gate);font-weight:600;font-size:12.5px;color:#123a5e;padding:7px 10px;border-bottom:1px solid #d6e2ee}
+tbody tr.gate.uncond td{background:var(--gate2);font-weight:500;color:#425a70}
+tbody tr.branch td{background:#e6eef7;font-weight:600;font-size:13px;color:#0d2f4f;padding:10px}
+.chk{width:34px}
+.box{display:inline-block;width:15px;height:15px;border:1.5px solid #9aa8b8;border-radius:3px;position:relative;vertical-align:middle}
+tr.done .box{border-color:var(--ok);background:var(--ok)}
+tr.done .box::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 1.8px 1.8px 0;transform:rotate(42deg)}
+.id{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#7b8794;width:44px}
+.zh{font-size:13px;font-weight:500}
+.en{font-size:12.5px;color:#3d4753}
+.exp{color:#3a4a5c;font-size:12.5px}
+.gl{display:block}
+.gex{display:block;font-weight:400;font-size:11.5px;color:#5b7a99;margin-top:3px;max-width:900px}
+.src{font-size:10.5px;color:#7b8794;margin-right:6px}
+.ex{color:#243b53;font-size:12.5px;background:#f7fafc;border-left:2px solid #c9d8e8;padding:2px 0 2px 8px}
+tr.item,tr.gate,tr.branch{scroll-margin-top:52px}
+tr.gate:target,tr.branch:target{background:#dbeafe !important;box-shadow:inset 3px 0 0 #1f4e79}
+.jump{position:fixed;right:20px;bottom:20px;z-index:30;display:flex;align-items:center;gap:2px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 8px;box-shadow:0 3px 12px rgba(20,30,50,.10)}
+.jump a{font-size:12px;line-height:1;text-decoration:none;color:#1f4e79;padding:6px 8px;border-radius:999px;font-weight:500}
+.jump a:hover{background:#eaf2fa}
+.jump .sep{width:1px;height:14px;background:var(--line);margin:0 4px}
+.foot{margin-top:24px;border-top:1px solid var(--line);padding-top:14px;color:var(--mut);font-size:12.5px;line-height:1.8;max-width:960px}
+.foot b{color:var(--ink)}
+@media print{
+  main{padding:0;max-width:none}
+  .bar,.jump{display:none}
+  .wrap{overflow:visible;border:0}
+  table{min-width:0;font-size:9px}
+  thead{display:none}
+  tr{break-inside:avoid}
+  tbody tr.item.done td:nth-child(n+3){color:inherit}
+  .tree{break-after:page}
+}
+</style>
+</head>
+<body>
+<main id="top">
+<h1>SMAR 报告清单 · 91 条，按五步四层拆到底</h1>
+<div class="sub">四层：五步 → 阶段 → 条件 → 单条。每条只判一件事，勾得下去。阶段上给了例子，条目上映的是「这一条必须含什么」。只收一条标准：不写，别人就复现不了。</div>
+
+
+<div class="dlbar" style="margin:14px 0 22px;padding:10px 15px;background:#fff;border:1px solid #dce4ee;border-radius:10px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:13px"><a href="index.html">← SMAR Checklist (English)</a><a href="version-comparison.html">Version comparison</a><a href="SMAR-reporting-checklist-V9-main-EN.pdf">V9 PDF</a></div>
+<div class="tree">
+<h2>先定位：你的研究走了哪条路</h2>
+<ol>
+<li><a class="b1" href="#b-0">① Planning</a><span class="cnt">3 条 · 2 阶段</span>
+<ul>
+  <li class="b2"><a class="cond" href="#g-0-0">总是：所有研究都写</a><span class="ids"><span>P1</span></span></li>
+  <li class="b2"><a class="cond" href="#g-0-1">若复用了他人的方法或数据集</a><span class="ids"><span>P7a</span><span>P7b</span></span></li>
+</ul></li>
+<li><a class="b1" href="#b-1">② Selection</a><span class="cnt">37 条 · 7 阶段</span>
+<ul>
+  <li class="b2"><a class="cond" href="#g-1-0">范围：在哪里找</a><span class="ids"><span>S0</span><span>S1a</span><span>S1b</span><span>S2a</span><span>S2b</span><span>S3</span><span>S4</span></span></li>
+  <li class="b2"><a class="cond" href="#g-1-1">相关性驱动：按内容挑 app</a><span class="ids"><span>S12a</span><span>S12b</span><span>S11a</span><span>S11b</span><span>S11c</span><span>S11d</span><span>S20a</span><span>S20b</span><span>S20c</span><span>S20d</span><span>S17</span></span></li>
+  <li class="b2"><a class="cond" href="#g-1-2">流行度驱动：按热度挑 app</a><span class="ids"><span>S13a</span><span>S13b</span><span>S13c</span><span>S14a</span><span>S14b</span><span>S15a</span><span>S15b</span><span>S16a</span><span>S16b</span><span>S10</span></span></li>
+  <li class="b2"><a class="cond" href="#g-1-3">可行性驱动：按能不能拿到挑 app</a><span class="ids"><span>S18a</span><span>S18b</span></span></li>
+  <li class="b2"><a class="cond" href="#g-1-4">伦理排除：剔除违规 app</a><span class="ids"><span>ETH1</span></span></li>
+  <li class="b2"><a class="cond" href="#g-1-5">评论选择</a><span class="ids"><span>RVS1</span><span>RVS2</span><span>E10c</span><span>RVS3</span></span></li>
+  <li class="b2"><a class="cond" href="#g-1-6">去重：怎么算同一个对象</a><span class="ids"><span>S9a</span><span>S9b</span></span></li>
+</ul></li>
+<li><a class="b1" href="#b-2">③ Data Extraction</a><span class="cnt">35 条 · 12 阶段</span>
+<ul>
+  <li class="b2"><a class="cond" href="#g-2-0">采集环境：用什么、什么时候、在哪台机器</a><span class="ids"><span>E1a</span><span>E1b</span><span>E2a</span><span>E2b</span><span>E4a</span><span>E4b</span><span>E5</span></span></li>
+  <li class="b2"><a class="cond" href="#g-2-1">原始量与失败处理</a><span class="ids"><span>E6a</span><span>E6b</span><span>E6c</span><span>E8</span><span>E9a</span><span>E9b</span></span></li>
+  <li class="b2"><a class="cond" href="#g-2-2">应用内采样任务（截图 / UI 树 / 录屏 / 通知共用）</a><span class="ids"><span>E11a</span><span>E11b</span></span></li>
+  <li class="b2"><a class="cond" href="#g-2-3">平台内评论</a><span class="ids"><span>E10a</span><span>E10b</span></span></li>
+  <li class="b2"><a class="cond" href="#g-2-4">应用描述</a><span class="ids"><span>E19a</span><span>E19b</span></span></li>
+  <li class="b2"><a class="cond" href="#g-2-5">权限</a><span class="ids"><span>E17a</span><span>E17b</span></span></li>
+  <li class="b2"><a class="cond" href="#g-2-6">隐私标签</a><span class="ids"><span>E18a</span><span>E18b</span></span></li>
+  <li class="b2"><a class="cond" href="#g-2-7">截图</a><span class="ids"><span>E12a</span><span>E12b</span><span>E12c</span></span></li>
+  <li class="b2"><a class="cond" href="#g-2-8">UI 元数据</a><span class="ids"><span>E13a</span><span>E13b</span></span></li>
+  <li class="b2"><a class="cond" href="#g-2-9">录屏</a><span class="ids"><span>E14a</span><span>E14b</span></span></li>
+  <li class="b2"><a class="cond" href="#g-2-10">日志数据</a><span class="ids"><span>E15a</span><span>E15b</span><span>E15c</span></span></li>
+  <li class="b2"><a class="cond" href="#g-2-11">通知</a><span class="ids"><span>E16a</span><span>E16b</span></span></li>
+</ul></li>
+<li><a class="b1" href="#b-3">④ Analysis</a><span class="cnt">11 条 · 3 阶段</span>
+<ul>
+  <li class="b2"><a class="cond" href="#g-3-0">层级与路径：n 是什么、怎么得出</a><span class="ids"><span>A1</span><span>A2</span><span>A8</span></span></li>
+  <li class="b2"><a class="cond" href="#g-3-1">功能编码：用的哪版编码本</a><span class="ids"><span>A4a</span><span>A4b</span></span></li>
+  <li class="b2"><a class="cond" href="#g-3-2">自动化：模型、参数、怎么验的</a><span class="ids"><span>A7a</span><span>A7b</span><span>A12a</span><span>A12b</span><span>A13a</span><span>A13b</span></span></li>
+</ul></li>
+<li><a class="b1" href="#b-4">⑤ Reporting</a><span class="cnt">5 条 · 3 阶段</span>
+<ul>
+  <li class="b2"><a class="cond" href="#g-4-0">总是：到底能不能拿到</a><span class="ids"><span>R1</span><span>R2</span></span></li>
+  <li class="b2"><a class="cond" href="#g-4-1">若共享了资产</a><span class="ids"><span>R3</span><span>R4</span></span></li>
+  <li class="b2"><a class="cond" href="#g-4-2">若复用了第三方资产</a><span class="ids"><span>R8</span></span></li>
+</ul></li>
+</ol>
+</div>
+
+<div class="bar">
+<input id="q" type="search" placeholder="筛选：关键词 / 截图 / 阈值 / 预注册">
+<span class="prog" id="prog"></span>
+<span class="reset" id="reset">清空勾选</span>
+</div>
+
+<div class="wrap">
+<table id="t">
+<thead><tr><th class="chk"></th><th style="width:52px">#</th><th style="width:170px">检查项</th><th>写出来必须含什么</th></tr></thead>
+<tbody>
+<tr class="branch" id="b-0"><td colspan="4">① Planning</td></tr>
+<tr class="gate" id="g-0-0"><td colspan="4"><span class="gl">总是：所有研究都写</span><span class="gex"><span class="src">例 / e.g.</span>RQ1「健康类 app 声明的权限与实际调用是否一致？」；RQ2「用户评论如何描述这种不一致？」</span></td></tr>
+<tr class="item" data-id="P1" id="i-P1"><td class="chk"><span class="box"></span></td><td class="id">P1</td><td><span class="zh">研究问题</span></td><td><span class="exp">逐条列出 RQ 原文，不改写、不合并</span></td></tr>
+<tr class="gate" id="g-0-1"><td colspan="4"><span class="gl">若复用了他人的方法或数据集</span><span class="gex"><span class="src">例 / e.g.</span>复用 Müller (2023) 的 12 条功能清单；删 2 条、补 3 条订阅相关</span></td></tr>
+<tr class="item" data-id="P7a" id="i-P7a"><td class="chk"><span class="box"></span></td><td class="id">P7a</td><td><span class="zh">复用来源</span></td><td><span class="exp">哪篇、哪个数据集、哪个版本</span></td></tr>
+<tr class="item" data-id="P7b" id="i-P7b"><td class="chk"><span class="box"></span></td><td class="id">P7b</td><td><span class="zh">偏离说明</span></td><td><span class="exp">逐条写本研究与原方法差在哪</span></td></tr>
+<tr class="branch" id="b-1"><td colspan="4">② Selection</td></tr>
+<tr class="gate" id="g-1-0"><td colspan="4"><span class="gl">范围：在哪里找</span><span class="gex"><span class="src">例 / e.g.</span>平台 Android；Google Play 与 F-Droid 分别计数；德国区；免费账号</span></td></tr>
+<tr class="item" data-id="S0" id="i-S0"><td class="chk"><span class="box"></span></td><td class="id">S0</td><td><span class="zh">分析对象</span></td><td><span class="exp">写清分析的是评论 / 应用内内容 / 元数据 / 多源，这决定后面哪些条件适用</span></td></tr>
+<tr class="item" data-id="S1a" id="i-S1a"><td class="chk"><span class="box"></span></td><td class="id">S1a</td><td><span class="zh">平台</span></td><td><span class="exp">iOS / Android，分开写</span></td></tr>
+<tr class="item" data-id="S1b" id="i-S1b"><td class="chk"><span class="box"></span></td><td class="id">S1b</td><td><span class="zh">商店</span></td><td><span class="exp">App Store / Play / 第三方，分开计数</span></td></tr>
+<tr class="item" data-id="S2a" id="i-S2a"><td class="chk"><span class="box"></span></td><td class="id">S2a</td><td><span class="zh">商店地区</span></td><td><span class="exp">抓的是哪个国家区</span></td></tr>
+<tr class="item" data-id="S2b" id="i-S2b"><td class="chk"><span class="box"></span></td><td class="id">S2b</td><td><span class="zh">账号与访问</span></td><td><span class="exp">免费/付费账号、是否切区</span></td></tr>
+<tr class="item" data-id="S3" id="i-S3"><td class="chk"><span class="box"></span></td><td class="id">S3</td><td><span class="zh">语言规则</span></td><td><span class="exp">滤了哪些语言；没滤也写明</span></td></tr>
+<tr class="item" data-id="S4" id="i-S4"><td class="chk"><span class="box"></span></td><td class="id">S4</td><td><span class="zh">采集日期</span></td><td><span class="exp">具体到日；跨日给区间</span></td></tr>
+<tr class="gate" id="g-1-1"><td colspan="4"><span class="gl">相关性驱动：按内容挑 app</span><span class="gex"><span class="src">例 / e.g.</span>取 Medical 类目含子类；3 轮检索命中 412/388/96；人工 + 分类器双筛</span></td></tr>
+<tr class="item" data-id="S12a" id="i-S12a"><td class="chk"><span class="box"></span></td><td class="id">S12a</td><td><span class="zh">类目清单</span></td><td><span class="exp">用了哪些官方类目</span></td></tr>
+<tr class="item" data-id="S12b" id="i-S12b"><td class="chk"><span class="box"></span></td><td class="id">S12b</td><td><span class="zh">子类</span></td><td><span class="exp">含不含子类</span></td></tr>
+<tr class="item" data-id="S11a" id="i-S11a"><td class="chk"><span class="box"></span></td><td class="id">S11a</td><td><span class="zh">词源</span></td><td><span class="exp">关键词从哪来</span></td></tr>
+<tr class="item" data-id="S11b" id="i-S11b"><td class="chk"><span class="box"></span></td><td class="id">S11b</td><td><span class="zh">检索式全文</span></td><td><span class="exp">连运算符一起给</span></td></tr>
+<tr class="item" data-id="S11c" id="i-S11c"><td class="chk"><span class="box"></span></td><td class="id">S11c</td><td><span class="zh">迭代与命中</span></td><td><span class="exp">每轮改了什么、命中几条</span></td></tr>
+<tr class="item" data-id="S11d" id="i-S11d"><td class="chk"><span class="box"></span></td><td class="id">S11d</td><td><span class="zh">排序规则</span></td><td><span class="exp">按相关度还是最新</span></td></tr>
+<tr class="item" data-id="S20a" id="i-S20a"><td class="chk"><span class="box"></span></td><td class="id">S20a</td><td><span class="zh">分类器</span></td><td><span class="exp">模型与版本</span></td></tr>
+<tr class="item" data-id="S20b" id="i-S20b"><td class="chk"><span class="box"></span></td><td class="id">S20b</td><td><span class="zh">提示词/特征</span></td><td><span class="exp">判定依据是什么</span></td></tr>
+<tr class="item" data-id="S20c" id="i-S20c"><td class="chk"><span class="box"></span></td><td class="id">S20c</td><td><span class="zh">判定阈值</span></td><td><span class="exp">卡在哪个分数</span></td></tr>
+<tr class="item" data-id="S20d" id="i-S20d"><td class="chk"><span class="box"></span></td><td class="id">S20d</td><td><span class="zh">分类器验证</span></td><td><span class="exp">金标准集与精确率/召回率</span></td></tr>
+<tr class="item" data-id="S17" id="i-S17"><td class="chk"><span class="box"></span></td><td class="id">S17</td><td><span class="zh">权限来源</span></td><td><span class="exp">商店页 / manifest / 运行时</span></td></tr>
+<tr class="gate" id="g-1-2"><td colspan="4"><span class="gl">流行度驱动：按热度挑 app</span><span class="gex"><span class="src">例 / e.g.</span>Play「Top Free Medical」德国区，2025-03-03 10:00 快照取前 100；下载量 ≥10 000</span></td></tr>
+<tr class="item" data-id="S13a" id="i-S13a"><td class="chk"><span class="box"></span></td><td class="id">S13a</td><td><span class="zh">榜单名称</span></td><td><span class="exp">免费 / 付费 / 畅销 / 新</span></td></tr>
+<tr class="item" data-id="S13b" id="i-S13b"><td class="chk"><span class="box"></span></td><td class="id">S13b</td><td><span class="zh">快照时刻</span></td><td><span class="exp">抓榜单的具体时间</span></td></tr>
+<tr class="item" data-id="S13c" id="i-S13c"><td class="chk"><span class="box"></span></td><td class="id">S13c</td><td><span class="zh">榜单地区</span></td><td><span class="exp">哪个国家区的榜</span></td></tr>
+<tr class="item" data-id="S14a" id="i-S14a"><td class="chk"><span class="box"></span></td><td class="id">S14a</td><td><span class="zh">下载量阈值</span></td><td><span class="exp">具体数值</span></td></tr>
+<tr class="item" data-id="S14b" id="i-S14b"><td class="chk"><span class="box"></span></td><td class="id">S14b</td><td><span class="zh">阈值来源</span></td><td><span class="exp">商店计数 / 第三方 / 区间桶</span></td></tr>
+<tr class="item" data-id="S15a" id="i-S15a"><td class="chk"><span class="box"></span></td><td class="id">S15a</td><td><span class="zh">评分阈值</span></td><td><span class="exp">具体数值</span></td></tr>
+<tr class="item" data-id="S15b" id="i-S15b"><td class="chk"><span class="box"></span></td><td class="id">S15b</td><td><span class="zh">评分来源</span></td><td><span class="exp">显示值还是按评论数加权</span></td></tr>
+<tr class="item" data-id="S16a" id="i-S16a"><td class="chk"><span class="box"></span></td><td class="id">S16a</td><td><span class="zh">评论数阈值</span></td><td><span class="exp">具体数值</span></td></tr>
+<tr class="item" data-id="S16b" id="i-S16b"><td class="chk"><span class="box"></span></td><td class="id">S16b</td><td><span class="zh">评论数快照</span></td><td><span class="exp">数字是哪天抓的</span></td></tr>
+<tr class="item" data-id="S10" id="i-S10"><td class="chk"><span class="box"></span></td><td class="id">S10</td><td><span class="zh">标准顺序</span></td><td><span class="exp">多条标准谁先谁后</span></td></tr>
+<tr class="gate" id="g-1-3"><td colspan="4"><span class="gl">可行性驱动：按能不能拿到挑 app</span><span class="gex"><span class="src">例 / e.g.</span>只取免费可下载；含内购仍算 free</span></td></tr>
+<tr class="item" data-id="S18a" id="i-S18a"><td class="chk"><span class="box"></span></td><td class="id">S18a</td><td><span class="zh">价格分类</span></td><td><span class="exp">free / paid 怎么判</span></td></tr>
+<tr class="item" data-id="S18b" id="i-S18b"><td class="chk"><span class="box"></span></td><td class="id">S18b</td><td><span class="zh">内购处理</span></td><td><span class="exp">含内购算哪一类</span></td></tr>
+<tr class="gate" id="g-1-4"><td colspan="4"><span class="gl">伦理排除：剔除违规 app</span><span class="gex"><span class="src">例 / e.g.</span>人工核查描述与评论，剔除诈骗、隐私政策可疑或有害内容</span></td></tr>
+<tr class="item" data-id="ETH1" id="i-ETH1"><td class="chk"><span class="box"></span></td><td class="id">ETH1</td><td><span class="zh">伦理排除</span></td><td><span class="exp">排除诈骗或违规 app（如隐私政策可疑、有害内容）</span></td></tr>
+<tr class="gate" id="g-1-5"><td colspan="4"><span class="gl">评论选择</span><span class="gex"><span class="src">例 / e.g.</span>按「最新」排序取每 app 500 条；跨 1–5 星各取 100；过滤少于 20 词</span></td></tr>
+<tr class="item" data-id="RVS1" id="i-RVS1"><td class="chk"><span class="box"></span></td><td class="id">RVS1</td><td><span class="zh">评论关键词</span></td><td><span class="exp">按关键词筛评论时，给关键词与命中量</span></td></tr>
+<tr class="item" data-id="RVS2" id="i-RVS2"><td class="chk"><span class="box"></span></td><td class="id">RVS2</td><td><span class="zh">评分区间多样性</span></td><td><span class="exp">是否跨 1–5 星取样，各段取多少</span></td></tr>
+<tr class="item" data-id="E10c" id="i-E10c"><td class="chk"><span class="box"></span></td><td class="id">E10c</td><td><span class="zh">每 app 上限</span></td><td><span class="exp">最多取几条</span></td></tr>
+<tr class="item" data-id="RVS3" id="i-RVS3"><td class="chk"><span class="box"></span></td><td class="id">RVS3</td><td><span class="zh">长度过滤</span></td><td><span class="exp">按字数/长度筛评论时，给阈值</span></td></tr>
+<tr class="gate" id="g-1-6"><td colspan="4"><span class="gl">去重：怎么算同一个对象</span><span class="gex"><span class="src">例 / e.g.</span>以 package name 为键；跨商店按「标题+开发者」匹配，人工核对 38 组</span></td></tr>
+<tr class="item" data-id="S9a" id="i-S9a"><td class="chk"><span class="box"></span></td><td class="id">S9a</td><td><span class="zh">去重键</span></td><td><span class="exp">app ID / 包名 / 标题+开发者</span></td></tr>
+<tr class="item" data-id="S9b" id="i-S9b"><td class="chk"><span class="box"></span></td><td class="id">S9b</td><td><span class="zh">跨商店匹配</span></td><td><span class="exp">怎么判定是同一个 app</span></td></tr>
+<tr class="branch" id="b-2"><td colspan="4">③ Data Extraction</td></tr>
+<tr class="gate" id="g-2-0"><td colspan="4"><span class="gl">采集环境：用什么、什么时候、在哪台机器</span><span class="gex"><span class="src">例 / e.g.</span>Playwright 1.44 + 脚本 v2.1；2025-03-03 至 03-27；Pixel 6 / Android 14</span></td></tr>
+<tr class="item" data-id="E1a" id="i-E1a"><td class="chk"><span class="box"></span></td><td class="id">E1a</td><td><span class="zh">工具名</span></td><td><span class="exp">抓取工具叫什么</span></td></tr>
+<tr class="item" data-id="E1b" id="i-E1b"><td class="chk"><span class="box"></span></td><td class="id">E1b</td><td><span class="zh">工具版本</span></td><td><span class="exp">版本号或 commit</span></td></tr>
+<tr class="item" data-id="E2a" id="i-E2a"><td class="chk"><span class="box"></span></td><td class="id">E2a</td><td><span class="zh">采集起止</span></td><td><span class="exp">从哪天到哪天</span></td></tr>
+<tr class="item" data-id="E2b" id="i-E2b"><td class="chk"><span class="box"></span></td><td class="id">E2b</td><td><span class="zh">采集频次</span></td><td><span class="exp">一次 / 每周 / 每月</span></td></tr>
+<tr class="item" data-id="E4a" id="i-E4a"><td class="chk"><span class="box"></span></td><td class="id">E4a</td><td><span class="zh">设备型号</span></td><td><span class="exp">用的哪台机器</span></td></tr>
+<tr class="item" data-id="E4b" id="i-E4b"><td class="chk"><span class="box"></span></td><td class="id">E4b</td><td><span class="zh">OS 版本</span></td><td><span class="exp">系统版本号</span></td></tr>
+<tr class="item" data-id="E5" id="i-E5"><td class="chk"><span class="box"></span></td><td class="id">E5</td><td><span class="zh">app 版本</span></td><td><span class="exp">versionCode 或发布日期</span></td></tr>
+<tr class="gate" id="g-2-1"><td colspan="4"><span class="gl">原始量与失败处理</span><span class="gex"><span class="src">例 / e.g.</span>原始 128 640 条；重试 3 次、间隔 24 h；清洗后 121 003 条，逐步记丢弃量</span></td></tr>
+<tr class="item" data-id="E6a" id="i-E6a"><td class="chk"><span class="box"></span></td><td class="id">E6a</td><td><span class="zh">重试规则</span></td><td><span class="exp">重试几次、间隔多久</span></td></tr>
+<tr class="item" data-id="E6b" id="i-E6b"><td class="chk"><span class="box"></span></td><td class="id">E6b</td><td><span class="zh">放弃阈值</span></td><td><span class="exp">什么情况算失败</span></td></tr>
+<tr class="item" data-id="E6c" id="i-E6c"><td class="chk"><span class="box"></span></td><td class="id">E6c</td><td><span class="zh">失败记录</span></td><td><span class="exp">记在哪、记哪些字段</span></td></tr>
+<tr class="item" data-id="E8" id="i-E8"><td class="chk"><span class="box"></span></td><td class="id">E8</td><td><span class="zh">原始材料量</span></td><td><span class="exp">多少条 / 张 / 小时</span></td></tr>
+<tr class="item" data-id="E9a" id="i-E9a"><td class="chk"><span class="box"></span></td><td class="id">E9a</td><td><span class="zh">转换步骤</span></td><td><span class="exp">清洗 / 过滤 / 翻译</span></td></tr>
+<tr class="item" data-id="E9b" id="i-E9b"><td class="chk"><span class="box"></span></td><td class="id">E9b</td><td><span class="zh">每步数量变化</span></td><td><span class="exp">每步少了几条</span></td></tr>
+<tr class="gate" id="g-2-2"><td colspan="4"><span class="gl">应用内采样任务（截图 / UI 树 / 录屏 / 通知共用）</span><span class="gex"><span class="src">例 / e.g.</span>5 个任务（注册/记情绪/看统计/导出/注销），每 app 2 次</span></td></tr>
+<tr class="item" data-id="E11a" id="i-E11a"><td class="chk"><span class="box"></span></td><td class="id">E11a</td><td><span class="zh">任务清单</span></td><td><span class="exp">走了哪些任务</span></td></tr>
+<tr class="item" data-id="E11b" id="i-E11b"><td class="chk"><span class="box"></span></td><td class="id">E11b</td><td><span class="zh">重复次数</span></td><td><span class="exp">每 app 做几遍</span></td></tr>
+<tr class="gate" id="g-2-3"><td colspan="4"><span class="gl">平台内评论</span><span class="gex"><span class="src">例 / e.g.</span>Play 官方接口；按「最新」排序</span></td></tr>
+<tr class="item" data-id="E10a" id="i-E10a"><td class="chk"><span class="box"></span></td><td class="id">E10a</td><td><span class="zh">评论来源</span></td><td><span class="exp">接口 / 爬虫 / 服务</span></td></tr>
+<tr class="item" data-id="E10b" id="i-E10b"><td class="chk"><span class="box"></span></td><td class="id">E10b</td><td><span class="zh">排序方式</span></td><td><span class="exp">最新 / 最有帮助 / 最相关</span></td></tr>
+<tr class="gate" id="g-2-4"><td colspan="4"><span class="gl">应用描述</span><span class="gex"><span class="src">例 / e.g.</span>取描述文本 + 更新日志；抓取日期 2025-03-05</span></td></tr>
+<tr class="item" data-id="E19a" id="i-E19a"><td class="chk"><span class="box"></span></td><td class="id">E19a</td><td><span class="zh">商店页字段</span></td><td><span class="exp">描述 / 图标 / 更新日志</span></td></tr>
+<tr class="item" data-id="E19b" id="i-E19b"><td class="chk"><span class="box"></span></td><td class="id">E19b</td><td><span class="zh">抓取时点</span></td><td><span class="exp">什么时候抓的</span></td></tr>
+<tr class="gate" id="g-2-5"><td colspan="4"><span class="gl">权限</span><span class="gex"><span class="src">例 / e.g.</span>manifest 声明 14 项，运行时实际调用 6 项</span></td></tr>
+<tr class="item" data-id="E17a" id="i-E17a"><td class="chk"><span class="box"></span></td><td class="id">E17a</td><td><span class="zh">权限来源</span></td><td><span class="exp">manifest 还是商店页</span></td></tr>
+<tr class="item" data-id="E17b" id="i-E17b"><td class="chk"><span class="box"></span></td><td class="id">E17b</td><td><span class="zh">声明 vs 实际</span></td><td><span class="exp">只报声明，还是也实测</span></td></tr>
+<tr class="gate" id="g-2-6"><td colspan="4"><span class="gl">隐私标签</span><span class="gex"><span class="src">例 / e.g.</span>隐私标签快照 2025-03-05；字段对齐到统一口径</span></td></tr>
+<tr class="item" data-id="E18a" id="i-E18a"><td class="chk"><span class="box"></span></td><td class="id">E18a</td><td><span class="zh">隐私标签快照</span></td><td><span class="exp">哪天抓的表单</span></td></tr>
+<tr class="item" data-id="E18b" id="i-E18b"><td class="chk"><span class="box"></span></td><td class="id">E18b</td><td><span class="zh">标签字段定义</span></td><td><span class="exp">字段怎么对齐</span></td></tr>
+<tr class="gate" id="g-2-7"><td colspan="4"><span class="gl">截图</span><span class="gex"><span class="src">例 / e.g.</span>每任务截 1 张 1080×2400；pHash 去重</span></td></tr>
+<tr class="item" data-id="E12a" id="i-E12a"><td class="chk"><span class="box"></span></td><td class="id">E12a</td><td><span class="zh">截图分辨率</span></td><td><span class="exp">尺寸多大</span></td></tr>
+<tr class="item" data-id="E12b" id="i-E12b"><td class="chk"><span class="box"></span></td><td class="id">E12b</td><td><span class="zh">截图触发点</span></td><td><span class="exp">什么时候截</span></td></tr>
+<tr class="item" data-id="E12c" id="i-E12c"><td class="chk"><span class="box"></span></td><td class="id">E12c</td><td><span class="zh">截图去重</span></td><td><span class="exp">pHash 还是人工</span></td></tr>
+<tr class="gate" id="g-2-8"><td colspan="4"><span class="gl">UI 元数据</span><span class="gex"><span class="src">例 / e.g.</span>从 layout XML 取 UI 树；保留 text/content-desc</span></td></tr>
+<tr class="item" data-id="E13a" id="i-E13a"><td class="chk"><span class="box"></span></td><td class="id">E13a</td><td><span class="zh">UI 树获取</span></td><td><span class="exp">dump / 解析 / 无障碍</span></td></tr>
+<tr class="item" data-id="E13b" id="i-E13b"><td class="chk"><span class="box"></span></td><td class="id">E13b</td><td><span class="zh">UI 树字段</span></td><td><span class="exp">保留哪些属性</span></td></tr>
+<tr class="gate" id="g-2-9"><td colspan="4"><span class="gl">录屏</span><span class="gex"><span class="src">例 / e.g.</span>每 app 10 分钟走查；1080p / 30 fps</span></td></tr>
+<tr class="item" data-id="E14a" id="i-E14a"><td class="chk"><span class="box"></span></td><td class="id">E14a</td><td><span class="zh">录屏参数</span></td><td><span class="exp">时长与帧率</span></td></tr>
+<tr class="item" data-id="E14b" id="i-E14b"><td class="chk"><span class="box"></span></td><td class="id">E14b</td><td><span class="zh">录屏任务与音频</span></td><td><span class="exp">录几个任务、是否录音</span></td></tr>
+<tr class="gate" id="g-2-10"><td colspan="4"><span class="gl">日志数据</span><span class="gex"><span class="src">例 / e.g.</span>mitmproxy 抓 host/path/时间戳；秒级</span></td></tr>
+<tr class="item" data-id="E15a" id="i-E15a"><td class="chk"><span class="box"></span></td><td class="id">E15a</td><td><span class="zh">日志工具</span></td><td><span class="exp">mitmproxy / 自建 hook</span></td></tr>
+<tr class="item" data-id="E15b" id="i-E15b"><td class="chk"><span class="box"></span></td><td class="id">E15b</td><td><span class="zh">日志字段</span></td><td><span class="exp">抓了哪些字段</span></td></tr>
+<tr class="item" data-id="E15c" id="i-E15c"><td class="chk"><span class="box"></span></td><td class="id">E15c</td><td><span class="zh">日志粒度</span></td><td><span class="exp">时间精度到哪</span></td></tr>
+<tr class="gate" id="g-2-11"><td colspan="4"><span class="gl">通知</span><span class="gex"><span class="src">例 / e.g.</span>Android Notification Listener Service API；观察 7 天</span></td></tr>
+<tr class="item" data-id="E16a" id="i-E16a"><td class="chk"><span class="box"></span></td><td class="id">E16a</td><td><span class="zh">通知方式</span></td><td><span class="exp">监听 API 还是手工</span></td></tr>
+<tr class="item" data-id="E16b" id="i-E16b"><td class="chk"><span class="box"></span></td><td class="id">E16b</td><td><span class="zh">观察窗口</span></td><td><span class="exp">观察了多久</span></td></tr>
+<tr class="branch" id="b-3"><td colspan="4">④ Analysis</td></tr>
+<tr class="gate" id="g-3-0"><td colspan="4"><span class="gl">层级与路径：n 是什么、怎么得出</span><span class="gex"><span class="src">例 / e.g.</span>层级为 app（n=104）；演绎为主，归纳补充 4 个类目</span></td></tr>
+<tr class="item" data-id="A1" id="i-A1"><td class="chk"><span class="box"></span></td><td class="id">A1</td><td><span class="zh">分析单元</span></td><td><span class="exp">n 对应哪一层：app/记录/屏幕</span></td></tr>
+<tr class="item" data-id="A2" id="i-A2"><td class="chk"><span class="box"></span></td><td class="id">A2</td><td><span class="zh">分析路径</span></td><td><span class="exp">归纳 / 演绎 / 规则 / 自动</span></td></tr>
+<tr class="item" data-id="A8" id="i-A8"><td class="chk"><span class="box"></span></td><td class="id">A8</td><td><span class="zh">聚合规则</span></td><td><span class="exp">观察→app→总体怎么合</span></td></tr>
+<tr class="gate" id="g-3-1"><td colspan="4"><span class="gl">功能编码：用的哪版编码本</span><span class="gex"><span class="src">例 / e.g.</span>编码本 v1→v3：v2 把暗黑模式拆成 4 个子码</span></td></tr>
+<tr class="item" data-id="A4a" id="i-A4a"><td class="chk"><span class="box"></span></td><td class="id">A4a</td><td><span class="zh">编码本版本</span></td><td><span class="exp">用的是哪一版</span></td></tr>
+<tr class="item" data-id="A4b" id="i-A4b"><td class="chk"><span class="box"></span></td><td class="id">A4b</td><td><span class="zh">修订记录</span></td><td><span class="exp">改过哪些定义</span></td></tr>
+<tr class="gate" id="g-3-2"><td colspan="4"><span class="gl">自动化：模型、参数、怎么验的</span><span class="gex"><span class="src">例 / e.g.</span>gpt-4o-mini 阈值 0.7；金标准 120 条，P=0.91、R=0.86</span></td></tr>
+<tr class="item" data-id="A7a" id="i-A7a"><td class="chk"><span class="box"></span></td><td class="id">A7a</td><td><span class="zh">自动化模型</span></td><td><span class="exp">模型与版本</span></td></tr>
+<tr class="item" data-id="A7b" id="i-A7b"><td class="chk"><span class="box"></span></td><td class="id">A7b</td><td><span class="zh">自动化验证</span></td><td><span class="exp">金标准集与指标</span></td></tr>
+<tr class="item" data-id="A12a" id="i-A12a"><td class="chk"><span class="box"></span></td><td class="id">A12a</td><td><span class="zh">监督学习划分</span></td><td><span class="exp">训练 / 验证 / 测试</span></td></tr>
+<tr class="item" data-id="A12b" id="i-A12b"><td class="chk"><span class="box"></span></td><td class="id">A12b</td><td><span class="zh">监督学习指标</span></td><td><span class="exp">F1 等</span></td></tr>
+<tr class="item" data-id="A13a" id="i-A13a"><td class="chk"><span class="box"></span></td><td class="id">A13a</td><td><span class="zh">无监督参数</span></td><td><span class="exp">模型与主题数</span></td></tr>
+<tr class="item" data-id="A13b" id="i-A13b"><td class="chk"><span class="box"></span></td><td class="id">A13b</td><td><span class="zh">主题数依据</span></td><td><span class="exp">为什么取这个 k</span></td></tr>
+<tr class="branch" id="b-4"><td colspan="4">⑤ Reporting</td></tr>
+<tr class="gate" id="g-4-0"><td colspan="4"><span class="gl">总是：到底能不能拿到</span><span class="gex"><span class="src">例 / e.g.</span>数据集明确不公开（伦理不允许）；工具已公开</span></td></tr>
+<tr class="item" data-id="R1" id="i-R1"><td class="chk"><span class="box"></span></td><td class="id">R1</td><td><span class="zh">数据集状态</span></td><td><span class="exp">五态里选一个</span></td></tr>
+<tr class="item" data-id="R2" id="i-R2"><td class="chk"><span class="box"></span></td><td class="id">R2</td><td><span class="zh">工具状态</span></td><td><span class="exp">五态里选一个</span></td></tr>
+<tr class="gate" id="g-4-1"><td colspan="4"><span class="gl">若共享了资产</span><span class="gex"><span class="src">例 / e.g.</span>GitHub 仓库 + commit a1b2c3d；共享编码本与去重脚本</span></td></tr>
+<tr class="item" data-id="R3" id="i-R3"><td class="chk"><span class="box"></span></td><td class="id">R3</td><td><span class="zh">共享资产类型</span></td><td><span class="exp">数据 / 代码 / 编码本 / 模型</span></td></tr>
+<tr class="item" data-id="R4" id="i-R4"><td class="chk"><span class="box"></span></td><td class="id">R4</td><td><span class="zh">持久链接</span></td><td><span class="exp">DOI / 仓库 / commit</span></td></tr>
+<tr class="gate" id="g-4-2"><td colspan="4"><span class="gl">若复用了第三方资产</span><span class="gex"><span class="src">例 / e.g.</span>复用 Rico 2017 数据集；工具 fastlane 2.219</span></td></tr>
+<tr class="item" data-id="R8" id="i-R8"><td class="chk"><span class="box"></span></td><td class="id">R8</td><td><span class="zh">复用来源与版本</span></td><td><span class="exp">谁的数据/工具、哪一版</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="foot">
+<b>为什么拆到这一步。</b>一条里并着「榜单名 + 快照时刻 + 地区」，你没法回答「写了没有」——写了名没写时刻，算过还是不过？拆成单条之后，每格都是一个是非题，缺哪格一目了然，也才能拿去当投稿前的自查表。<br><b>0 与不适用。</b>没走到的条件写「不适用」并给理由；<b>0 是测出来的数，不适用不是数</b>。<br><b>例子位置。</b>例子给在「阶段」上，因为同一个阶段的几条常常用同一份材料；条目行只写判据，避免一行塞三段话。<br><b>用词来源。</b>术语与阶段名逐词核对过：全部能在论文稿或 codebook（154 列）里找到，没有自造名词。例子里的具体工具名与数值（Playwright、mitmproxy、412、1080×2400）是示范值，本就不来自源文件，也不能被引用为证据。
+</div>
+
+<nav class="jump" aria-label="分支跳转">
+<a href="#b-0">①</a><a href="#b-1">②</a><a href="#b-2">③</a><a href="#b-3">④</a><a href="#b-4">⑤</a>
+<span class="sep"></span>
+<a href="#top" title="回到顶部">↑</a>
+</nav>
+</main>
+<script>
+(function(){
+  var KEY='smar-check-zh', t=document.getElementById('t'), q=document.getElementById('q');
+  var rows=[].slice.call(t.tBodies[0].rows);
+  var items=rows.filter(function(r){return r.classList.contains('item');});
+  var groups=rows.filter(function(r){return r.classList.contains('gate')||r.classList.contains('branch');});
+  var done={};
+  try{ done=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ done={}; }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(done)); }catch(e){} }
+  function prog(){
+    var n=items.filter(function(r){return r.classList.contains('done');}).length;
+    document.getElementById('prog').innerHTML='已完成 <b>'+n+'</b> / '+items.length;
+  }
+  items.forEach(function(r){
+    if(done[r.dataset.id]) r.classList.add('done');
+    r.addEventListener('click',function(e){
+      if(e.target.tagName==='A') return;
+      var id=r.dataset.id;
+      if(r.classList.toggle('done')) done[id]=1; else delete done[id];
+      save(); prog();
+    });
+  });
+  document.getElementById('reset').addEventListener('click',function(){
+    done={}; items.forEach(function(r){r.classList.remove('done');}); save(); prog();
+  });
+  q.addEventListener('input',function(){
+    var s=q.value.trim().toLowerCase();
+    items.forEach(function(r){ r.hidden = s ? r.textContent.toLowerCase().indexOf(s)<0 : false; });
+    groups.forEach(function(g){
+      var i=rows.indexOf(g)+1, any=false;
+      while(i<rows.length && !rows[i].classList.contains('gate') && !rows[i].classList.contains('branch')){
+        if(rows[i].classList.contains('item') && !rows[i].hidden) any=true; i++;
+      }
+      g.hidden = s ? !any : false;
+    });
+  });
+  prog();
+})();
+</script>
+</body>
+</html>
