@@ -15,7 +15,7 @@ main{max-width:1500px;margin:auto;padding:34px 28px 64px}.hero{border-top:5px so
 
 <div class="version-picker"><label for="version">Checklist version</label><select id="version"><option value="V9">V9 — Current working version</option><option value="V8.1">V8.1 — Historical (read-only)</option><option value="V8">V8 — Historical (read-only)</option><option value="V7">V7 — Historical (read-only)</option><option value="V6">V6 — Historical (read-only)</option><option value="V5">V5 — Historical (read-only)</option></select><span class="version-info" id="versionInfo">V9 is fillable; historical versions are reference only.</span></div>
 <section id="working">
-<div class="toolbar"><div class="switch" role="group" aria-label="Checklist view"><button id="mainView" aria-pressed="true">Main</button><button id="expandedView" aria-pressed="false">Expanded</button></div><input type="search" id="search" aria-label="Search checklist" placeholder="Find an item…"><button id="edit" aria-pressed="false">Edit / reorder</button><button id="saveVer">Save version</button><button id="exportHtml">Export HTML</button><button id="print" class="primary">Print / save PDF</button><span id="save" class="saving" role="status">Answers saved in this browser</span></div>
+<div class="toolbar"><div class="switch" role="group" aria-label="Checklist view"><button id="mainView" aria-pressed="true">Main</button><button id="expandedView" aria-pressed="false">Expanded</button></div><input type="search" id="search" aria-label="Search checklist" placeholder="Find an item…"><button id="edit" aria-pressed="false">Edit / reorder</button><span class="menuwrap"><button id="moreBtn" aria-haspopup="true">⋯</button><span id="moreMenu" class="menu" hidden><button id="saveVer">Save version</button><button id="exportHtml">Export HTML</button><button id="loadVer">Load version</button></span></span><button id="print" class="primary">Print / save PDF</button><span id="save" class="saving" role="status">Answers saved in this browser</span></div>
 <div class="edithelp">Edit item names and reporting wording, or move items within their existing section or condition. Numbers update automatically. Original wording remains the baseline; edits apply only to your local copy.</div>
 <div class="progress"><strong id="progress" aria-live="polite"></strong><div class="meter"><span id="meter"></span></div><span id="viewNote"></span></div>
 <nav class="jumps" id="jumps" aria-label="Checklist steps"></nav>
@@ -44,9 +44,9 @@ function filter(){const q=$("#search").value.toLowerCase().trim();let n=0,visibl
 function render(){document.body.classList.toggle("expanded",state.view==="expanded");document.body.classList.toggle("editing",editing);$("#mainView").setAttribute("aria-pressed",String(state.view==="main"));$("#expandedView").setAttribute("aria-pressed",String(state.view==="expanded"));$("#edit").setAttribute("aria-pressed",String(editing));$("#edit").textContent=editing?"Finish editing":"Edit / reorder";const rows=$("#rows");rows.replaceChildren();$("#jumps").replaceChildren();let number=0;
 groups=baseline.map(g=>{const saved=state.orders[g.id];return {...g,items:saved?g.items.slice().sort((a,b)=>{const ia=saved.indexOf(a.id),ib=saved.indexOf(b.id);return (ia<0?99:ia)-(ib<0?99:ib)}):g.items.slice()}});
 for(const g of groups){const head=node("tr","heading "+g.kind);head.id=g.id;const label=node("td","",g.heading);label.colSpan=state.view==="expanded"?4:3;head.append(label);rows.append(head);if(g.kind==="step"){const link=node("a","",g.heading.split(" (")[0]);link.href="#"+g.id;$("#jumps").append(link)}
-g.items.forEach((item,i)=>{number++;const idx=number, a=answer(item.id), r=node("tr","item");r.dataset.group=g.id;r.dataset.id=item.id;r.dataset.search=[getTitle(item),getReport(item),item.consider,item.example,item.reference,a.text].filter(Boolean).join(" ").toLowerCase();
+g.items.forEach((item,i)=>{number++;const idx=number, a=answer(item.id), r=node("tr","item");r.dataset.group=g.id;r.dataset.id=item.id;r.draggable=editing;r.dataset.search=[getTitle(item),getReport(item),item.consider,item.example,item.reference,a.text].filter(Boolean).join(" ").toLowerCase();
 const itemCell=node("td"), ot=node("div","original title");ot.append(node("span","ordinal",idx+"."),node("span","",getTitle(item)));itemCell.append(ot);
-const itemEdit=node("div","editor");itemEdit.append(node("span","label","Item "+idx));const title= node("textarea");title.rows=2;title.value=getTitle(item);title.setAttribute("aria-label","Edit item name "+idx);title.addEventListener("input",()=>{(state.edits[item.id]??={}).title=title.value;ot.lastChild.textContent=title.value;save()});itemEdit.append(title);const moves=node("div","moves");for(const [dx,name] of [[-1,"↑ Move up"],[1,"↓ Move down"]]){const b=node("button","",name);b.disabled=i+dx<0||i+dx>=g.items.length;b.addEventListener("click",()=>{const ids=g.items.map(x=>x.id);[ids[i],ids[i+dx]]=[ids[i+dx],ids[i]];state.orders[g.id]=ids;save();render();document.querySelector('tr[data-id="'+item.id+'"]')?.scrollIntoView({block:"nearest"});});moves.append(b)}itemEdit.append(moves);itemCell.append(itemEdit);
+const itemEdit=node("div","editor");itemEdit.append(node("span","label","Item "+idx));const title= node("textarea");title.rows=2;title.value=getTitle(item);title.setAttribute("aria-label","Edit item name "+idx);title.addEventListener("input",()=>{(state.edits[item.id]??={}).title=title.value;ot.lastChild.textContent=title.value;save()});itemEdit.append(title);const moves=node("div","moves drag-hint","⠿ 拖动排序 / drag");moves.style.cursor="grab";itemEdit.append(moves);itemCell.append(itemEdit);
 const report=node("td","report"), plain=node("div","original",getReport(item)), reportEdit=node("div","editor"), word=node("textarea");word.rows=4;word.value=getReport(item);word.setAttribute("aria-label","Edit reporting wording for item "+idx);word.addEventListener("input",()=>{(state.edits[item.id]??={}).report=word.value;plain.textContent=word.value;save()});reportEdit.append(word);report.append(plain,reportEdit);
 const details=node("td","details");function detail(label,txt){if(!txt)return;const p=node("p");p.append(node("span","label",label),node("span","",txt));details.append(p)}detail("Consider (DECIDE)",item.consider);detail("Example from cited paper",item.example);if(item.reference){const p=node("p","ref");p.append(node("span","label","Source"));const el=node(item.url?"a":"span","",item.reference);if(item.url){el.href=item.url;el.target="_blank";el.rel="noopener noreferrer"}p.append(el);details.append(p)}if(!details.childNodes.length)details.append(node("span","no-data","—"));
 const response=node("td"),tx=node("textarea","response");tx.setAttribute("aria-label","Your reporting details for item "+idx);tx.placeholder="Details, evidence or manuscript location…";tx.value=a.text;const pr=node("div","print-response");function printVal(){pr.textContent=a.text||"";}printVal();tx.addEventListener("input",()=>{a.text=tx.value;printVal();save();r.dataset.search=[getTitle(item),getReport(item),item.consider,item.example,item.reference,a.text].filter(Boolean).join(" ").toLowerCase()});response.append(tx,pr);
@@ -84,6 +84,53 @@ $("#mainView").addEventListener("click",()=>{state.view="main";save();render()})
   // 允许用户按名字恢复
   window.__loadVersion=function(name){const all=loadVers();if(all[name]){Object.assign(state,all[name].state);if(typeof save==="function")save();if(typeof render==="function")render();alert("Loaded: "+name)}else alert("No such version")};
   window.__listVersions=function(){return Object.keys(loadVers())};
+})();
+
+
+/* ===== real mouse drag-and-drop reordering (edit mode only) ===== */
+(function(){
+  let srcRow=null;
+  document.addEventListener("dragstart",e=>{
+    const tr=e.target.closest("tr.item");
+    if(!tr||!document.body.classList.contains("editing")) { e.preventDefault(); return; }
+    srcRow=tr; tr.style.opacity=".45";
+    e.dataTransfer.effectAllowed="move";
+    try{ e.dataTransfer.setData("text/plain",tr.dataset.id); }catch(_){}
+  });
+  document.addEventListener("dragover",e=>{
+    if(!srcRow) return;
+    const tr=e.target.closest("tr.item"); if(!tr||tr===srcRow) return;
+    e.preventDefault();
+    const r=tr.getBoundingClientRect();
+    const after=(e.clientY-r.top)>r.height/2;
+    tr.parentNode.insertBefore(srcRow, after?tr.nextSibling:tr);
+  });
+  document.addEventListener("dragend",e=>{
+    if(!srcRow) return;
+    srcRow.style.opacity=""; 
+    // 把新顺序写回 state.orders，按所在 group 分组
+    const rows=[...document.querySelectorAll("tr.item")];
+    const byGroup={};
+    rows.forEach(r=>{(byGroup[r.dataset.group]??=[]).push(r.dataset.id)});
+    for(const gid in byGroup){ state.orders[gid]=byGroup[gid]; }
+    save(); 
+    const id=srcRow.dataset.id; srcRow=null;
+    render();
+    document.querySelector('tr[data-id="'+id+'"]')?.scrollIntoView({block:"nearest"});
+  });
+})();
+
+
+/* menu toggle + load version */
+(function(){
+  const btn=document.querySelector("#moreBtn"), menu=document.querySelector("#moreMenu"), lv=document.querySelector("#loadVer");
+  if(btn&&menu){btn.addEventListener("click",e=>{e.stopPropagation();menu.hidden=!menu.hidden});document.addEventListener("click",()=>{if(menu)menu.hidden=true});menu.addEventListener("click",e=>e.stopPropagation());}
+  if(lv) lv.addEventListener("click",()=>{
+    const names=(typeof window.__listVersions==="function")?window.__listVersions():[];
+    if(!names.length){alert("No saved versions yet.");return;}
+    const n=prompt("Load which version?\n"+names.join("\n"),names[names.length-1]);
+    if(n) window.__loadVersion(n);
+  });
 })();
 
 </script></body></html>
